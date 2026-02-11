@@ -1,0 +1,49 @@
+# Copy to terraform.tfvars and set values. Do not commit terraform.tfvars.
+
+organization_name = "ggez"
+aws_region        = "us-east-1"
+
+# Set to false to create OUs only first; then true to create accounts.
+create_accounts = false
+
+# Option 1: base email — generates yourname+aws-security-tooling@gmail.com etc.
+base_email = "yourname@gmail.com"
+
+# Option 2: explicit map (overrides base_email when set)
+# account_emails = {
+#   "security-tooling" = "yourname+aws-security@gmail.com"
+#   "log-archive"      = "yourname+aws-logs@gmail.com"
+#   ...
+# }
+
+# Option 3: prefix + domain fallback when base_email and account_emails are not set
+# account_email_prefix = "aws-ggez"
+# account_email_domain = "yourdomain.com"
+
+# RegionRestriction SCP: list of allowed regions (empty = no restriction)
+# allowed_regions = ["us-east-1", "eu-west-1"]
+
+# IAM Identity Center: enable in AWS Console first, then set to true and apply again.
+enable_identity_center = false
+# Region where you enabled Identity Center (leave empty to use aws_region). E.g. ap-southeast-1.
+# identity_center_region = "ap-southeast-1"
+# When enabled manually, set these (find in IAM Identity Center → Settings in that region):
+# identity_center_instance_arn      = "arn:aws:sso:::instance/ssoins-xxxxxxxxx"
+# identity_center_identity_store_id = "d-xxxxxxxxxx"
+# identity_center_session_duration  = "PT4H"
+
+# Phase 4: after Identity Center is up, set create_demo_users = true and run apply; then send password reset from console.
+create_demo_users = false
+# demo_users = [
+#   { display_name = "Platform Admin", user_name = "platform-admin", email = "you+admin@gmail.com", group_key = "platform_admins" },
+#   { display_name = "Auditor", user_name = "auditor", email = "you+auditor@gmail.com", group_key = "auditors" },
+# ]
+
+# CloudTrail and GuardDuty
+# cloudtrail_name_prefix           = "ggez"
+# guardduty_enable_delegated_admin = true
+
+tags = {
+  Project   = "landing-zone"
+  ManagedBy = "terraform"
+}
